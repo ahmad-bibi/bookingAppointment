@@ -1,0 +1,126 @@
+body {
+
+    font-family: "Roboto", sans-serif;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    background-color: rgba(180, 159, 159, 0.534);
+    }
+      .container{
+        width: 600px;
+        height: 1000px;
+       overflow: hidden;
+        text-align: center;
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: rgb(255, 255, 255);
+        border-radius:25px;
+        box-shadow: 0 2px 4px rgba(255, 255, 255, 0.788);
+        
+      }
+      
+    
+      h2{
+        color: orange; /* Darker orange for heading */
+        text-align: center;
+        
+      }
+      img{
+        height: 40%;
+        width: 80%;
+        border-radius: 10px;
+      }
+      
+      .form-group {
+        margin-bottom: 15px;
+        position: relative; /* For icon positioning */
+      }
+    
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        color: rgba(23, 24, 24, 0.692);
+        
+      }
+      .form-group input[type="file"]{
+        display: none;
+        cursor: pointer
+      }
+    
+      .form-group input[type="text"],
+      .form-group input[type="tel"],
+      .form-group input[type="date"],
+      .form-group input[type="email"]  
+      {
+        width: calc(40% - 40px); /* Adjusted for icon space */
+        padding:5px;
+        padding-left: 34px; /* Space for icon */
+        border-radius:15px;
+        border: 1px solid rgba(0, 0, 0, 0.5);
+        font-size: 16px;
+        background-color: rgba(190, 194, 197, 0.425);
+        font-family: "Roboto", sans-serif;
+      }
+    
+    .icon {
+        position: absolute;
+        left: 150px;
+        top: calc(30%); /* Center vertically */
+        align-content: left;
+        align-items: flex-start;
+        color: orange; /* Darker orange for icons */
+    
+    }
+    
+    
+    .form-group input[type="submit"] {
+     
+    width: calc(10% );
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    background-color: orange; /* Darker orange for button */
+    color:white;
+    font-size: 16px;
+    cursor: pointer;
+    
+    }
+    .form-group > input:hover {
+        transform: scale(1.1);
+        }
+        
+        /*radio style*/
+    
+        .radio-custom {
+            display: inline-block;
+            position: relative;
+            padding-left: 35px;
+            margin-right: 10px; /* Space between the radio buttons */
+            cursor: pointer;
+            font-size: 14px; /* Adjust size as needed */
+          }
+        
+          .radio-custom input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+          }
+        
+          .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 20px; /* Adjust size as needed */
+            width: 20px; /* Adjust size as needed */
+            background-color: #eee;
+            border-radius: 40%;
+          }
+        
+          .radio-custom:hover input ~ .checkmark {
+            background-color: #ccc;
+          }
+        
+          .radio-custom input:checked ~ .checkmark {
+            background-color: orange;
+          }

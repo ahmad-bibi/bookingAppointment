@@ -1,0 +1,56 @@
+-- المواعيد المتاحة
+select * from appointment where ClientID is null;
+
+-- haron الموعد الذي خحزه بيبي ما عدا الشركة 
+select * from appointment 
+join company on company.CompID=appointment.CompID
+join client on client.ClientID=appointment.ClientID
+where fname = 'bibi' and CompName not in('haron');  
+
+-- '2025/1/1' and '2025/2/1' عدد العملاء الذين قامو بالحجز بين التاريخين 
+select CompName, count(ClientID) from appointment 
+joinappointment_audit company on company.CompID=appointment.CompID
+where  AppDate between '2025/1/1' and '2025/2/1'
+group by appointment.CompID;
+
+ -- العميل الذي قام باكبر عدد من الحجوزات 
+SELECT
+	Fname,
+    COUNT(appointment.ClientID) AS bookingCount,
+    CompName
+FROM
+    appointment
+join company on company.CompID=appointment.CompID
+join client on client.ClientID=appointment.ClientID
+GROUP BY
+    appointment.ClientID, appointment.CompID
+ORDER BY
+    bookingCount DESC
+LIMIT 1;
+
+-- الشركة التي قامت باضافة اكبر عدد من المواعيد
+SELECT
+    CompName,
+    COUNT(appointment.CompID) AS appointmentCount
+FROM
+    appointment
+join company on company.CompID=appointment.CompID
+GROUP BY
+     appointment.CompID
+ORDER BY
+    AppointmentCount DESC
+LIMIT 1;
+
+-- AppDate = '2024-12-29' and AppTime = '16:28:00' بيانات العميل الذي حجز الموعد 
+select * from client 
+where ClientID = (SELECT ClientID 
+FROM appointment 
+WHERE AppDate = '2024-12-29' and AppTime = '16:28:00') ;
+
+ -- جذف المواعيد بعد 6 اشهر
+delete from appointment where AppDate < now()  - INTERVAL 6 month;
+
+
+select Fname from client where Fname like('_es_');
+
+select  ClientID , AccID from account,client;
